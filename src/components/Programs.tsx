@@ -44,7 +44,8 @@ export default function Programs() {
       title: 'AI Foundations',
       description: 'For beginners',
       duration: '6 weeks',
-      price: '$497',
+      price: '$297',
+      regularPrice: '$497',
       icon: BookOpen,
       features: [
         'ChatGPT, Claude, and Gemini fundamentals',
@@ -60,7 +61,8 @@ export default function Programs() {
       title: 'Prompt Engineering Mastery',
       description: 'Advanced prompting techniques',
       duration: '8 weeks',
-      price: '$997',
+      price: '$597',
+      regularPrice: '$997',
       icon: Code,
       features: [
         'Chain-of-thought prompting strategies',
@@ -76,7 +78,8 @@ export default function Programs() {
       title: 'AI Business Integration',
       description: 'Automate and scale',
       duration: '12 weeks',
-      price: '$1,997',
+      price: '$1,197',
+      regularPrice: '$1,997',
       icon: Rocket,
       features: [
         'Automating business workflows end-to-end',
@@ -178,10 +181,19 @@ export default function Programs() {
                   {/* Duration and price */}
                   <div className="mb-8 pb-8 border-b border-white/5">
                     <p className="text-rb-gray text-sm mb-2">Duration: {program.duration}</p>
-                    <div className="text-3xl font-bold text-rb-white">
-                      {program.price}
-                      <span className="text-lg text-rb-gray font-normal ml-2">one-time</span>
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="inline-block bg-rb-green/20 text-rb-green text-xs font-bold px-2 py-0.5 rounded uppercase tracking-wide">
+                        Launch Price
+                      </span>
                     </div>
+                    <div className="flex items-baseline gap-3">
+                      <div className="text-3xl font-bold text-rb-white">
+                        {program.price}
+                        <span className="text-lg text-rb-gray font-normal ml-2">one-time</span>
+                      </div>
+                      <span className="text-rb-gray line-through text-lg">{program.regularPrice}</span>
+                    </div>
+                    <p className="text-rb-gray/70 text-xs mt-1">Founding member rate — locked in for life</p>
                   </div>
 
                   {/* Features */}

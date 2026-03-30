@@ -65,10 +65,10 @@ export const Hero: React.FC<HeroProps> = ({
 
   // Stat items
   const stats = [
-    { value: '10,000+', label: 'Students' },
-    { value: '97%', label: 'Success Rate' },
-    { value: '50+', label: 'Countries' },
-    { value: '4.9/5', label: 'Rating' },
+    { value: 'Free', label: 'First Lesson' },
+    { value: 'Live', label: 'Expert-Led Sessions' },
+    { value: '24/7', label: 'Community Access' },
+    { value: '100%', label: 'Hands-On Projects' },
   ]
 
   return (

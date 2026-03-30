@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import {
-  TrendingUp,
+  BookOpen,
   Target,
   Award,
   Globe,
@@ -9,45 +9,18 @@ import {
   DollarSign,
 } from 'lucide-react';
 
-interface Stat {
-  value: number;
+interface Outcome {
   label: string;
+  description: string;
   icon: React.ComponentType<{ className?: string }>;
-  suffix: string;
 }
 
-const useCountUp = (target: number, duration: number, isInView: boolean) => {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!isInView) return;
-
-    let start = Date.now();
-    const animate = () => {
-      const elapsed = Date.now() - start;
-      const progress = Math.min(elapsed / duration, 1);
-      setCount(Math.floor(progress * target));
-
-      if (progress < 1) {
-        requestAnimationFrame(animate);
-      } else {
-        setCount(target);
-      }
-    };
-
-    animate();
-  }, [target, duration, isInView]);
-
-  return count;
-};
-
-const StatCard: React.FC<{
-  stat: Stat;
+const OutcomeCard: React.FC<{
+  outcome: Outcome;
   index: number;
   isInView: boolean;
-}> = ({ stat, index, isInView }) => {
-  const count = useCountUp(stat.value, 1500, isInView);
-  const Icon = stat.icon;
+}> = ({ outcome, index, isInView }) => {
+  const Icon = outcome.icon;
 
   return (
     <motion.div
@@ -66,15 +39,14 @@ const StatCard: React.FC<{
         </div>
       </div>
 
-      {/* Number */}
-      <div className="mb-2 text-5xl font-bold tracking-tight">
-        <span className="gradient-text">{count.toLocaleString()}</span>
-        <span className="text-rb-orange">{stat.suffix}</span>
+      {/* Label */}
+      <div className="mb-2 text-2xl font-bold tracking-tight">
+        <span className="gradient-text">{outcome.label}</span>
       </div>
 
-      {/* Label */}
+      {/* Description */}
       <p className="text-sm font-medium text-rb-gray transition-colors duration-300 group-hover:text-rb-white">
-        {stat.label}
+        {outcome.description}
       </p>
     </motion.div>
   );
@@ -98,7 +70,7 @@ const SkillGrowthChart: React.FC<{ isInView: boolean }> = ({ isInView }) => {
       className="col-span-full rounded-xl border border-rb-slate/30 bg-gradient-to-br from-rb-navy/50 to-rb-dark/50 p-8 backdrop-blur-sm"
     >
       <h3 className="mb-8 text-lg font-semibold text-rb-white">
-        AI Skill Growth Over 12 Weeks
+        Projected Skill Growth Over 12 Weeks
       </h3>
 
       <div className="flex items-end justify-between gap-3 h-64">
@@ -147,42 +119,36 @@ export const Statistics: React.FC = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
-  const stats: Stat[] = [
+  const outcomes: Outcome[] = [
     {
-      value: 10247,
-      label: 'Students Trained',
-      icon: TrendingUp,
-      suffix: '',
+      label: 'AI Fluency',
+      description: 'Go from confused to confident with ChatGPT, Claude, and Gemini',
+      icon: BookOpen,
     },
     {
-      value: 97,
-      label: 'Course Completion Rate',
+      label: 'Prompt Mastery',
+      description: 'Write prompts that get results on the first try',
       icon: Target,
-      suffix: '%',
     },
     {
-      value: 84,
-      label: 'Report Career Advancement',
+      label: 'Portfolio Projects',
+      description: 'Build real AI-powered tools you can show employers',
       icon: Award,
-      suffix: '%',
     },
     {
-      value: 50,
-      label: 'Countries Represented',
+      label: 'Learn Anywhere',
+      description: '100% online with live sessions and recordings',
       icon: Globe,
-      suffix: '+',
     },
     {
-      value: 49,
-      label: 'Average Rating',
+      label: 'Expert Feedback',
+      description: 'Personal guidance from working AI professionals',
       icon: Star,
-      suffix: '/5',
     },
     {
-      value: 24,
-      label: 'Student Income Increase',
+      label: 'Career-Ready Skills',
+      description: 'Skills employers are actively hiring for right now',
       icon: DollarSign,
-      suffix: 'M',
     },
   ];
 
@@ -207,19 +173,19 @@ export const Statistics: React.FC = () => {
           className="mb-16 text-center"
         >
           <h2 className="mb-4 text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
-            <span className="gradient-text">The Numbers Don't Lie</span>
+            <span className="gradient-text">What You'll Walk Away With</span>
           </h2>
           <p className="text-lg text-rb-gray">
-            See the real impact of AI-powered learning
+            Practical skills you can use from day one
           </p>
         </motion.div>
 
-        {/* Stats Grid */}
+        {/* Outcomes Grid */}
         <div className="mb-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {stats.map((stat, idx) => (
-            <StatCard
+          {outcomes.map((outcome, idx) => (
+            <OutcomeCard
               key={idx}
-              stat={stat}
+              outcome={outcome}
               index={idx}
               isInView={isInView}
             />
